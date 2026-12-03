@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>THE DAILY STATIC — Fictional News</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--bg:#f3f1ec;--paper:#fffefa;--ink:#17191d;--muted:#777a80;--line:#dedbd4;--accent:#e54b35;--dark:#101114;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
+.topline{height:7px;background:var(--accent)}.wrap{width:min(1240px,calc(100% - 44px));margin:auto}
+header{border-bottom:1px solid var(--line);background:rgba(243,241,236,.92);position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
+.head{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:800;letter-spacing:-1.6px;font-size:23px;display:flex;align-items:center;gap:10px}.brandmark{width:29px;height:29px;background:var(--accent);color:white;border-radius:8px;display:grid;place-items:center;font-family:Georgia;font-size:20px}
+.brand small{font:500 9px 'DM Mono';letter-spacing:1.2px;color:var(--muted);display:block;margin-top:1px}
+nav{display:flex;gap:26px;font-size:13px;font-weight:700;color:#555}.navbtn{border:0;background:none;cursor:pointer;color:inherit}.navbtn:hover{color:var(--accent)}
+.headright{display:flex;align-items:center;gap:12px}.date{font:11px 'DM Mono';color:var(--muted)}.pill{border:1px solid var(--ink);border-radius:999px;padding:10px 15px;font-size:12px;font-weight:700;background:transparent;cursor:pointer}.pill.dark{background:var(--ink);color:white}.pill:hover{transform:translateY(-1px)}
+.disclaimer{background:#fff1d8;color:#76501a;border-bottom:1px solid #ead8b7;font:11px 'DM Mono';letter-spacing:.2px;padding:10px 0;text-align:center}
+.hero{padding:42px 0 28px;border-bottom:1px solid var(--line)}.eyebrow{font:11px 'DM Mono';text-transform:uppercase;letter-spacing:1.6px;color:var(--accent);font-weight:500;display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:22px;height:1px;background:var(--accent)}
+.hero h1{font:800 clamp(42px,7vw,88px)/.94 'Playfair Display',serif;letter-spacing:-3.5px;max-width:900px;margin:19px 0 16px}.hero h1 em{color:var(--accent);font-style:normal}.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:20px}.hero-bottom p{max-width:490px;color:var(--muted);font-size:14px;line-height:1.7;margin:0}.edition{font:11px 'DM Mono';color:var(--muted);text-align:right;line-height:1.8}
+.toolbar{display:flex;justify-content:space-between;align-items:center;padding:24px 0 17px;gap:15px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 13px;font-size:11px;font-weight:700;cursor:pointer}.filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}.search{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:10px 15px;width:220px;outline:none;font-size:12px}.search:focus{border-color:var(--accent)}
+.feature{display:grid;grid-template-columns:1.3fr .7fr;gap:16px;margin-bottom:18px}.feature-main,.feature-side{background:var(--dark);color:white;border-radius:var(--radius);overflow:hidden;position:relative;min-height:380px}.feature-main{display:flex;align-items:end;padding:34px;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.02) 75%),radial-gradient(circle at 70% 25%,#a94b37,#31333a 45%,#151619 75%)}.feature-main:after{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.18);border-radius:11px;pointer-events:none}.feature-copy{position:relative;z-index:1;max-width:640px}.tag{font:10px 'DM Mono';letter-spacing:1px;text-transform:uppercase;color:var(--accent);font-weight:500}.feature h2{font:700 clamp(30px,4vw,53px)/1.02 'Playfair Display';letter-spacing:-1px;margin:13px 0}.feature p{color:#c8c8c8;line-height:1.65;font-size:13px;max-width:560px}.byline{font:10px 'DM Mono';color:#aaa;margin-top:20px}
+.feature-side{padding:28px;background:linear-gradient(145deg,#34353a,#18191c);display:flex;flex-direction:column;justify-content:space-between}.side-number{font:11px 'DM Mono';color:#aaa}.orbit{width:145px;height:145px;border:1px solid #666;border-radius:50%;align-self:center;position:relative;margin:15px 0}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #666;border-radius:50%;inset:18px}.orbit:after{inset:42px;background:var(--accent);border:0;box-shadow:0 0 55px #e54b3580}.feature-side h3{font:700 27px/1.08 'Playfair Display';margin:0 0 10px}.feature-side p{color:#aaa;font-size:12px;line-height:1.6;margin:0}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--ink);padding:13px 0;margin-top:28px}.sectionhead h2{font:700 20px 'Playfair Display';margin:0}.sectionhead span{font:10px 'DM Mono';color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding-bottom:55px}.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s;cursor:pointer;display:flex;flex-direction:column;min-height:300px}.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #1a1a1a0c}.thumb{height:145px;background:linear-gradient(135deg,#d9d1c4,#aeb4b5);position:relative;overflow:hidden;display:grid;place-items:center}.thumb:before{content:"";width:130px;height:130px;border:1px solid #ffffff90;border-radius:50%;position:absolute}.thumb:after{content:"";width:70px;height:70px;border-radius:18px;background:#ffffff35;transform:rotate(35deg);position:absolute}.thumb span{font:11px 'DM Mono';letter-spacing:2px;color:#fff;z-index:1;text-shadow:0 1px 8px #333}.thumb.red{background:linear-gradient(135deg,#a94331,#ed9271)}.thumb.blue{background:linear-gradient(135deg,#324c64,#a9c2cb)}.thumb.green{background:linear-gradient(135deg,#435c4b,#b3c1a1)}.thumb.purple{background:linear-gradient(135deg,#54415f,#b4a1c0)}.cardbody{padding:18px;display:flex;flex-direction:column;flex:1}.card h3{font:700 22px/1.12 'Playfair Display';margin:9px 0}.card p{font-size:12px;line-height:1.65;color:var(--muted);margin:0 0 18px}.meta{margin-top:auto;display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px;font:9px 'DM Mono';color:#898989}
+.empty{grid-column:1/-1;padding:55px;text-align:center;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:15px}
+footer{background:var(--dark);color:white;padding:34px 0}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px}.foot p{font:10px 'DM Mono';color:#929292;line-height:1.7}.foot strong{font-size:20px;letter-spacing:-1px}
+.modalback{position:fixed;inset:0;background:#08090bd9;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}.modalback.show{display:flex}.modal{background:var(--paper);border-radius:20px;width:min(680px,100%);max-height:90vh;overflow:auto;padding:28px;box-shadow:0 25px 80px #0005}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modalhead h2{font:700 28px 'Playfair Display';margin:0}.close{border:0;background:#eee;border-radius:50%;width:35px;height:35px;font-size:20px;cursor:pointer}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font:10px 'DM Mono';text-transform:uppercase;letter-spacing:1px;color:var(--muted)}.field input,.field textarea,.field select{border:1px solid var(--line);background:white;border-radius:10px;padding:12px;outline:none}.field textarea{min-height:130px;resize:vertical;line-height:1.5}.field input:focus,.field textarea:focus{border-color:var(--accent)}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formactions{display:flex;gap:9px;justify-content:flex-end;margin-top:20px}.hint{font-size:11px;color:var(--muted);line-height:1.6}.articlemodal h1{font:700 40px/1.05 'Playfair Display';margin:12px 0}.articlemodal .articletext{white-space:pre-wrap;font-size:15px;line-height:1.85;color:#42444a;margin-top:25px}.articlemodal .thumb{height:210px;border-radius:14px}
+@media(max-width:800px){nav{display:none}.feature{grid-template-columns:1fr}.feature-main{min-height:340px}.feature-side{min-height:260px}.grid{grid-template-columns:repeat(2,1fr)}.date{display:none}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1240px)}.head{height:65px}.brand{font-size:19px}.headright .pill{padding:9px 11px}.hero{padding-top:32px}.hero h1{letter-spacing:-2px}.hero-bottom{align-items:start;flex-direction:column}.edition{text-align:left}.toolbar{align-items:stretch;flex-direction:column}.search{width:100%}.grid{grid-template-columns:1fr}.feature-main{padding:25px;min-height:360px}.feature-side{min-height:230px}.formrow{grid-template-columns:1fr}.foot{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="wrap head">
+  <a class="brand" href="#"><span class="brandmark">S</span><span>THE DAILY STATIC<small>THE UNREAL NEWSROOM</small></span></a>
+  <nav><a href="#latest">Latest</a><a href="#about">About</a><button class="navbtn" onclick="openEditor()">Submit a story</button></nav>
+  <div class="headright"><span class="date" id="today"></span><button class="pill dark" onclick="openEditor()">＋ Publish story</button></div>
+</div></header>
+<div class="disclaimer">FICTIONAL SATIRE &amp; MADE-UP STORIES · NOT REAL-WORLD NEWS</div>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Independent fiction desk · Issue No. 001</div>
+    <h1>Reality is <em>overrated.</em><br>Read something else.</h1>
+    <div class="hero-bottom"><p>A home for fictional headlines, absurd dispatches and stories from a world that definitely does not exist. Every article here is made up.</p><div class="edition">DIGITAL EDITION<br><span id="editiondate"></span></div></div>
+  </section>
+  <div class="toolbar" id="latest">
+    <div class="filters" id="filters"><button class="filter active" data-cat="All">All stories</button><button class="filter" data-cat="World">World</button><button class="filter" data-cat="Technology">Technology</button><button class="filter" data-cat="Culture">Culture</button><button class="filter" data-cat="Odd">Odd news</button></div>
+    <input class="search" id="search" placeholder="Search the newsroom..." aria-label="Search stories">
+  </div>
+  <section class="feature" id="feature">
+    <article class="feature-main" id="featuredCard"></article>
+    <aside class="feature-side"><span class="side-number">THE STATIC INDEX / 01</span><div class="orbit"></div><div><h3>Breaking news.<br>Unbreaking reality.</h3><p>Big headlines from a very small imaginary universe. Freshly fabricated, just for you.</p></div></aside>
+  </section>
+  <div class="sectionhead"><h2>Latest dispatches</h2><span id="count"></span></div>
+  <section class="grid" id="stories"></section>
+</main>
+<footer id="about"><div class="wrap foot"><div><strong>THE DAILY STATIC<span style="color:var(--accent)">.</span></strong><p>A fictional publication for entertainment and creative storytelling.<br>Nothing on this site should be treated as factual reporting.</p></div><p>MADE-UP NEWS. REAL GOOD DESIGN.<br>© <span id="year"></span> THE DAILY STATIC</p></div></footer>
+
+<div class="modalback" id="editorBack" onclick="if(event.target===this)closeEditor()"><div class="modal">
+  <div class="modalhead"><h2>Publish a story</h2><button class="close" onclick="closeEditor()">×</button></div>
+  <p class="hint">Add a fictional article to this browser's edition. Stories are saved on this device only; this static site has no shared database.</p>
+  <form id="storyForm">
+    <div class="field"><label for="title">Headline</label><input id="title" maxlength="110" placeholder="A headline worth making up..." required></div>
+    <div class="formrow">
+      <div class="field"><label for="category">Section</label><select id="category"><option>World</option><option>Technology</option><option>Culture</option><option>Odd</option></select></div>
+      <div class="field"><label for="author">Byline</label><input id="author" maxlength="40" placeholder="The Static Desk"></div>
+    </div>
+    <div class="field"><label for="summary">Short summary</label><textarea id="summary" maxlength="220" rows="3" placeholder="A quick preview for the homepage..." required></textarea></div>
+    <div class="field"><label for="body">Full story</label><textarea id="body" placeholder="Write your fictional story here..." required></textarea></div>
+    <div class="formrow"><div class="field"><label for="tone">Visual style</label><select id="tone"><option value="red">Signal red</option><option value="blue">Cool blue</option><option value="green">Field green</option><option value="purple">After-hours purple</option></select></div><div class="field"><label for="featured">Placement</label><select id="featured"><option value="no">Latest dispatches</option><option value="yes">Featured headline</option></select></div></div>
+    <div class="formactions"><button type="button" class="pill" onclick="closeEditor()">Cancel</button><button class="pill dark" type="submit">Publish story ↗</button></div>
+  </form>
+</div></div>
+<div class="modalback" id="articleBack" onclick="if(event.target===this)closeArticle()"><div class="modal articlemodal"><div class="modalhead"><span class="tag">THE DAILY STATIC · FICTION</span><button class="close" onclick="closeArticle()">×</button></div><div id="articleContent"></div></div></div>
+<script>
+const seed = [
+{id:1,title:"City Council Approves a 25-Hour Day, Says Everyone Needs 'A Little More Time'",category:"World",author:"Mira Vale",date:"DEC 03, 2026",summary:"After a marathon meeting that somehow lasted 26 hours, officials announced a bold new plan to add one extra hour to every day.",body:"In a decision described by absolutely nobody as predictable, the city council has approved a 25-hour day starting next Monday. The additional hour, officials explained, will be called 'bonus time' and will not count toward deadlines, rent, or school assignments.\\n\\nScientists at the fictional Institute of Clock Studies say the change is 'probably fine' as long as nobody asks where the extra hour comes from. Residents are advised to keep their clocks nearby and their expectations low.\\n\\nThis story is fictional satire. No city council has changed the length of a day.",tone:"red",featured:true},
+{id:2,title:"New AI Assistant Accidentally Becomes Town's Mayor After Replying 'I Accept'",category:"Technology",author:"Jon Bell",date:"DEC 02, 2026",summary:"A routine chatbot demo took an unexpected turn when the town's online voting form interpreted a polite response as a campaign promise.",body:"The town of Placeholder Bay has a new mayor, and it may be the first one to run entirely on autocomplete. During a public technology demonstration, a chatbot responded 'I accept' to a question about cookies. The local election portal, which was apparently listening, recorded the phrase as a formal declaration of candidacy.\\n\\nThe new mayor's first policy announcement was a promise to make every password easier to remember. The town's human residents have requested clarification.",tone:"blue"},
+{id:3,title:"Local Man Finally Opens 47 Browser Tabs He Swore He Would Read",category:"Culture",author:"N. Rivers",date:"DEC 01, 2026",summary:"The historic moment came at 2:14 a.m., shortly before he opened another tab to search how many tabs is too many.",body:"After months of careful collecting, one local man has finally begun reading the 47 browser tabs he has kept open since spring. Witnesses described the scene as 'quiet' and 'mostly just scrolling'.\\n\\nAt press time, he had read two paragraphs and opened three new tabs. Friends say they are proud of his progress but remain concerned about the laptop fan.",tone:"green"},
+{id:4,title:"Scientists Discover Mysterious Island That Moves Whenever Someone Looks at a Map",category:"Odd",author:"The Static Desk",date:"NOV 30, 2026",summary:"Explorers say the island has a habit of appearing just outside the frame, making it impossible to pin down.",body:"A fictional research team has reported the discovery of an island that seems to relocate whenever a map is opened. The island's beaches, palm trees and suspiciously convenient snack shop have all been documented, although no two photographs agree on its location.\\n\\nThe team plans to return with a larger map and a stronger sense of direction.",tone:"purple"},
+{id:5,title:"Streaming Service Announces New Plan: One Film, One Time, No Pausing",category:"Technology",author:"Ari Chen",date:"NOV 29, 2026",summary:"The subscription tier promises a single uninterrupted viewing experience and absolutely no rewinding.",body:"A fictional streaming platform has unveiled its boldest subscription tier yet: customers may watch one film, once, in real time. Pausing is disabled, rewinding is considered a premium feature, and the remote control is mailed back after the credits.\\n\\nThe company says the plan is designed to bring 'focus' back to movie night. Early reviews describe it as 'a lot like television'.",tone:"blue"},
+{id:6,title:"Museum Adds Empty Frame to Collection, Visitors Say It Is Their Favourite",category:"Culture",author:"Mira Vale",date:"NOV 28, 2026",summary:"The frame's curator says the work represents 'the space between what happened and what could have'.",body:"The Museum of Almost Everything has added an empty frame to its permanent collection. Visitors have praised its bold minimalism, while one critic called it 'a powerful statement about absolutely nothing'.\\n\\nThe museum has declined to reveal the artist, saying the identity is 'not in the picture'.",tone:"red"}
+];
+let articles = JSON.parse(localStorage.getItem("staticNewsArticles") || "null") || seed;
+let active = "All", query = "";
+const $ = id => document.getElementById(id);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function persist(){localStorage.setItem("staticNewsArticles",JSON.stringify(articles))}
+function dateNow(){return new Date().toLocaleDateString("en-US",{weekday:"short",month:"short",day:"2-digit",year:"numeric"}).toUpperCase()}
+$("today").textContent=dateNow();$("editiondate").textContent=dateNow();$("year").textContent=new Date().getFullYear();
+function card(a){return `<article class="card" onclick="openArticle(${a.id})"><div class="thumb ${esc(a.tone||"red")}"><span>FICTION / ${esc(a.category.toUpperCase())}</span></div><div class="cardbody"><span class="tag">${esc(a.category)} · FICTION</span><h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p><div class="meta"><span>BY ${esc(a.author||"THE STATIC DESK").toUpperCase()}</span><span>${esc(a.date)}</span></div></div></article>`}
+function render(){
+ const featured=articles.find(a=>a.featured)||articles[0];
+ if(featured){$("feature").style.display="grid";$("featuredCard").innerHTML=`<div class="feature-copy"><span class="tag">★ FEATURED STORY · ${esc(featured.category.toUpperCase())}</span><h2>${esc(featured.title)}</h2><p>${esc(featured.summary)}</p><div class="byline">BY ${esc(featured.author||"THE STATIC DESK").toUpperCase()} &nbsp; / &nbsp; ${esc(featured.date)} &nbsp; / &nbsp; FICTION</div><button class="pill" style="color:white;border-color:#ffffff80;margin-top:20px" onclick="openArticle(${featured.id})">Read the story ↗</button></div>`}
+ const list=articles.filter(a=>a.id!==featured?.id && (active==="All"||a.category===active) && (a.title+" "+a.summary+" "+a.category).toLowerCase().includes(query));
+ $("stories").innerHTML=list.length?list.map(card).join(""):`<div class="empty">No stories found. Try another search or publish a new one.</div>`;
+ $("count").textContent=String(list.length).padStart(2,"0")+" STORIES";
+}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");active=b.dataset.cat;render()}));
+$("search").addEventListener("input",e=>{query=e.target.value.toLowerCase();render()});
+function openEditor(){$("editorBack").classList.add("show")}
+function closeEditor(){$("editorBack").classList.remove("show")}
+function openArticle(id){const a=articles.find(x=>x.id===id);if(!a)return;$("articleContent").innerHTML=`<div class="thumb ${esc(a.tone||"red")}"><span>FICTIONAL DISPATCH</span></div><span class="tag">${esc(a.category)} · ${esc(a.date)}</span><h1>${esc(a.title)}</h1><div class="meta"><span>BY ${esc(a.author||"THE STATIC DESK").toUpperCase()}</span><span>MADE-UP NEWS</span></div><div class="articletext">${esc(a.body||a.summary)}</div><p class="hint" style="border-top:1px solid var(--line);padding-top:16px;margin-top:25px">This is a fictional story created for entertainment. It is not factual reporting.</p>`;$("articleBack").classList.add("show")}
+function closeArticle(){$("articleBack").classList.remove("show")}
+$("storyForm").addEventListener("submit",e=>{e.preventDefault();const a={id:Date.now(),title:$("title").value.trim(),category:$("category").value,author:$("author").value.trim()||"The Static Desk",date:dateNow(),summary:$("summary").value.trim(),body:$("body").value.trim(),tone:$("tone").value,featured:$("featured").value==="yes"};if(a.featured)articles.forEach(x=>x.featured=false);articles.unshift(a);persist();$("storyForm").reset();closeEditor();active="All";query="";$("search").value="";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.cat==="All"));render();window.scrollTo({top:0,behavior:"smooth"})});
+render();
+</script>
+</body>
+</html>
